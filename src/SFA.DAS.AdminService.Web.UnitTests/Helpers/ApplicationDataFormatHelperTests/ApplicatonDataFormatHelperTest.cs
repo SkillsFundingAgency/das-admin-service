@@ -26,7 +26,7 @@ namespace SFA.DAS.AdminService.Web.Tests.Helpers.ApplicationDataFormatHelperTest
             var second = "another";
             var third = 3;
             var fourth = DateTime.Now;
-            
+
             var applicationData = new Dictionary<string, object>
             {
                 { "First", first },
@@ -35,8 +35,8 @@ namespace SFA.DAS.AdminService.Web.Tests.Helpers.ApplicationDataFormatHelperTest
                 { "Fourth", fourth },
             };
 
-            var testSource = new[] 
-            { 
+            var testSource = new[]
+            {
                 new object[] { "Text with {{First}} placeholder.", $"Text with {first} placeholder.", applicationData },
                 new object[] { "Text with {{Second}} placeholder.", $"Text with {second} placeholder.", applicationData },
                 new object[] { "Text with {{First}} placeholder and {{Second}} placeholder and placeholder {{Third}}.", $"Text with {first} placeholder and {second} placeholder and placeholder {third}.", applicationData },
@@ -47,6 +47,24 @@ namespace SFA.DAS.AdminService.Web.Tests.Helpers.ApplicationDataFormatHelperTest
             };
 
             return testSource;
+        }
+
+        [TestCase("<script>test</script>", "&lt;script&gt;test&lt;/script&gt;")]
+        [TestCase("A & B", "A &amp; B")]
+        [TestCase("Normal text", "Normal text")]
+        [TestCase(null, "")]
+        public void Placeholder_values_are_html_encoded_without_modifying_template(string value, string expected)
+        {
+            var applicationData = new Dictionary<string, object>
+            {
+                { "OrganisationName", value }
+            };
+
+            var output = ApplicationDataFormatHelper
+                .FormatApplicationDataPropertyPlaceholders(
+                    "<strong>{{OrganisationName}}</strong>", applicationData);
+
+            output.Should().Be($"<strong>{expected}</strong>");
         }
     }
 }
