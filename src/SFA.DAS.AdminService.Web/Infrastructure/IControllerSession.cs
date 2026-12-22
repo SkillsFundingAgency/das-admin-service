@@ -1,4 +1,6 @@
-﻿namespace SFA.DAS.AdminService.Web.Infrastructure
+﻿using SFA.DAS.AdminService.Common.Extensions.TagHelpers;
+
+namespace SFA.DAS.AdminService.Web.Infrastructure
 {
     public interface IPagingState
     {
@@ -233,11 +235,14 @@
         {
             get
             {
-                return _sessionService.Get(_uniqueKey + "_SortDirection");
+                return SortOrder.Normalize(
+                    _sessionService.Get(_uniqueKey + "_SortDirection"));
             }
             set
             {
-                _sessionService.Set(_uniqueKey + "_SortDirection", value);
+                _sessionService.Set(
+                    _uniqueKey + "_SortDirection",
+                    SortOrder.Normalize(value));
             }
         }
 

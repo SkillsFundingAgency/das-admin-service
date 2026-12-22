@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Text.Encodings.Web;
 using System.Text.RegularExpressions;
 
 namespace SFA.DAS.AdminService.Web.Helpers
@@ -17,7 +18,8 @@ namespace SFA.DAS.AdminService.Web.Helpers
                 var formatString = match.Groups[4].Value;
 
                 return applicationData.TryGetValue(propertyName, out object value)
-                    ? string.Format("{0" + alignment + formatString + "}", value)
+                    ? HtmlEncoder.Default.Encode(
+                        string.Format("{0" + alignment + formatString + "}", value))
                     : string.Empty;
             };
 
